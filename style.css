@@ -1,0 +1,171 @@
+/* Global */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display",
+    "SF Pro Text", sans-serif;
+}
+
+body {
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(
+      circle at 15% 10%,
+      rgba(255, 255, 255, 0.7),
+      transparent 45%
+    ),
+    radial-gradient(circle at 85% 90%, rgba(0, 122, 255, 0.35), transparent 50%),
+    linear-gradient(135deg, #eef1f7, #dbe2ee);
+  overflow: hidden;
+}
+
+/* App container */
+.app {
+  width: 92%;
+  max-width: 1100px;
+  height: 92vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 22px;
+  padding: 28px;
+  border-radius: 32px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.7),
+    rgba(255, 255, 255, 0.45)
+  );
+  backdrop-filter: blur(36px) saturate(180%);
+  -webkit-backdrop-filter: blur(36px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 45px 90px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* Header */
+.header h1 {
+  font-size: 28px;
+  font-weight: 600;
+  color: #1c1c1e;
+}
+.header .text {
+  margin-top: 6px;
+  font-size: 14px;
+  color: rgba(28, 28, 30, 0.6);
+}
+
+/* Card */
+.card {
+  padding: 20px;
+  border-radius: 26px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.8),
+    rgba(255, 255, 255, 0.55)
+  );
+  backdrop-filter: blur(26px);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  overflow-x: auto;
+}
+
+/* Table */
+table {
+  width: 100%;
+  min-width: 600px; /* mobil scroll uchun */
+  border-collapse: separate;
+  border-spacing: 0 12px; /* qatorlar orasida bo‘shliq */
+}
+
+thead {
+  background: rgba(255, 255, 255, 0.45);
+  border-radius: 14px;
+}
+
+th,
+td {
+  padding: 14px 16px;
+  font-size: 14px;
+  color: #1c1c1e;
+  text-align: left;
+}
+
+/* Qatorlar */
+tbody tr {
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  border-radius: 14px;
+  transition: all 0.25s ease;
+}
+
+/* Hover effekt */
+tbody tr:hover {
+  background: rgba(255, 255, 255, 0.65);
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* Hujayralarga radius */
+tbody td:first-child {
+  border-top-left-radius: 14px;
+  border-bottom-left-radius: 14px;
+}
+tbody td:last-child {
+  border-top-right-radius: 14px;
+  border-bottom-right-radius: 14px;
+}
+
+/* Button */
+.btn {
+  justify-self: center;
+  padding: 14px 40px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 500;
+  color: #fff;
+  background: linear-gradient(180deg, #0a84ff, #0066dd);
+  box-shadow: 0 16px 34px rgba(10, 132, 255, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  transition: all 0.25s ease;
+}
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 22px 44px rgba(10, 132, 255, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+.btn:active {
+  transform: scale(0.96);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .app {
+    width: 96%;
+    height: auto;
+    padding: 20px;
+  }
+  .header h1 {
+    font-size: 24px;
+  }
+  th,
+  td {
+    font-size: 13px;
+    padding: 12px 10px;
+  }
+  .btn {
+    padding: 12px 28px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 480px) {
+  .card {
+    overflow-x: auto;
+  }
+  table {
+    min-width: 500px;
+  }
+}
